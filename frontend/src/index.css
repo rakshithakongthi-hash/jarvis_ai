@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================
+   JARVIS AI — Global Styles
+   =========================== */
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-jarvis-dark text-jarvis-text font-sans;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  #root {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-jarvis-dim rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-jarvis-primary;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.jarvis.dim') transparent;
+  }
+}
+
+@layer components {
+  /* Glass Panel */
+  .glass-panel {
+    background: rgba(10, 21, 32, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 229, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  /* Neon Border */
+  .neon-border {
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.2), inset 0 0 8px rgba(0, 229, 255, 0.05);
+  }
+
+  .neon-border-active {
+    border: 1px solid rgba(0, 229, 255, 0.7);
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.4), 0 0 32px rgba(0, 229, 255, 0.15), inset 0 0 8px rgba(0, 229, 255, 0.1);
+  }
+
+  /* HUD Corner decorations */
+  .hud-corner {
+    position: relative;
+  }
+  .hud-corner::before,
+  .hud-corner::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(0, 229, 255, 0.6);
+    border-style: solid;
+  }
+  .hud-corner::before {
+    top: 0; left: 0;
+    border-width: 1px 0 0 1px;
+  }
+  .hud-corner::after {
+    bottom: 0; right: 0;
+    border-width: 0 1px 1px 0;
+  }
+
+  /* Glow text */
+  .glow-text {
+    color: #00e5ff;
+    text-shadow: 0 0 10px rgba(0,229,255,0.8), 0 0 20px rgba(0,229,255,0.4), 0 0 40px rgba(0,229,255,0.2);
+  }
+
+  .glow-text-sm {
+    color: #00e5ff;
+    text-shadow: 0 0 6px rgba(0,229,255,0.7), 0 0 12px rgba(0,229,255,0.3);
+  }
+
+  /* Futuristic button */
+  .btn-jarvis {
+    @apply relative overflow-hidden px-4 py-2 font-display font-medium text-sm tracking-wider uppercase;
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    color: #00e5ff;
+    transition: all 0.25s ease;
+    clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  }
+  .btn-jarvis:hover {
+    background: rgba(0, 229, 255, 0.18);
+    border-color: rgba(0, 229, 255, 0.7);
+    box-shadow: 0 0 16px rgba(0,229,255,0.35), inset 0 0 12px rgba(0,229,255,0.1);
+    text-shadow: 0 0 8px rgba(0,229,255,0.9);
+  }
+  .btn-jarvis:active {
+    transform: scale(0.97);
+  }
+
+  /* Input field */
+  .input-jarvis {
+    @apply bg-transparent font-sans text-sm outline-none;
+    color: rgba(255,255,255,0.9);
+    caret-color: #00e5ff;
+  }
+  .input-jarvis::placeholder {
+    color: rgba(0, 229, 255, 0.3);
+  }
+
+  /* Status indicator dot */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+    animation: status-pulse 2s ease-in-out infinite;
+  }
+
+  /* Scan line effect */
+  .scan-lines {
+    position: relative;
+    overflow: hidden;
+  }
+  .scan-lines::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(transparent, rgba(0,229,255,0.15), transparent);
+    animation: scan-line 8s linear infinite;
+    pointer-events: none;
+  }
+
+  /* Chat message styles */
+  .message-user {
+    @apply ml-auto text-right;
+  }
+  .message-assistant {
+    @apply mr-auto text-left;
+  }
+  .message-bubble-user {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    @apply rounded-2xl rounded-tr-sm px-4 py-3 text-sm text-white/90 max-w-[75%] inline-block;
+  }
+  .message-bubble-jarvis {
+    background: rgba(0,229,255,0.05);
+    border: 1px solid rgba(0,229,255,0.2);
+    box-shadow: 0 0 12px rgba(0,229,255,0.08);
+    @apply rounded-2xl rounded-tl-sm px-4 py-3 text-sm max-w-[80%] inline-block;
+    color: #a0d8ef;
+  }
+  .message-bubble-jarvis code {
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.2);
+    @apply rounded px-1.5 py-0.5 font-mono text-xs;
+    color: #00e5ff;
+  }
+  .message-bubble-jarvis pre {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(0,229,255,0.15);
+    @apply rounded-lg p-3 mt-2 overflow-x-auto font-mono text-xs;
+    color: #a0d8ef;
+  }
+}
+
+/* ===========================
+   Ring animations
+   =========================== */
+.ring-outer {
+  animation: spin-slow 25s linear infinite;
+}
+.ring-middle {
+  animation: spin-reverse 18s linear infinite;
+}
+.ring-inner {
+  animation: spin-slow 10s linear infinite;
+}
+
+/* ===========================
+   Particle / grid overlay
+   =========================== */
+.bg-grid-overlay {
+  background-image:
+    linear-gradient(rgba(0,229,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Corner decorations utility */
+.corner-tl::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 12px; height: 12px;
+  border-top: 1px solid rgba(0,229,255,0.5);
+  border-left: 1px solid rgba(0,229,255,0.5);
+}
+.corner-br::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 12px; height: 12px;
+  border-bottom: 1px solid rgba(0,229,255,0.5);
+  border-right: 1px solid rgba(0,229,255,0.5);
+}
